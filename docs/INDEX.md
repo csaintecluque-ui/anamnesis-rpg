@@ -63,6 +63,7 @@ Une ligne par fichier. Ne lis que ce qui sert à la tâche du jour.
 - `progression.md` : seuils d'XP, montée de niveau.
 - `sauvegarde.md` : emplacements, format, export/import, sauvegarde à chaque lieu, versions v1 à v16, la mort à deux boutons.
 - `interface.md` : HUD, menu pause, options, PC (netteté, raccourcis, plein écran).
+- `vide-mecanique-5-8.md` : état des lieux chiffré (armes, recettes, contrats, rencontres, compagnons) des chapitres 5 à 8 et propositions « à valider ».
 - `animation.md` : marche animée des personnages, méthodes 2D et 3D, comparaison du pilote.
 - `temps.md` : le temps (calendrier du canon, matin/midi/soir/nuit), la nuit, les auberges, le repos gratuit ; validé.
 - `magie.md` : la magie (cristaux au cou, compétence Résonance, PR, trois pouvoirs, « Un prêt de la Terre ») ; validée.

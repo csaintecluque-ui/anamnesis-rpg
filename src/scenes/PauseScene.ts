@@ -4,6 +4,7 @@ import { openDevPanel } from '../ui/devPanel';
 import { getSettings } from '../settings';
 import type { GameState } from '../state/gameState';
 import { addTextButton } from '../ui/button';
+import { addFrame } from '../ui/frame';
 import { onKeys, withKeyHint } from '../ui/keys';
 import { COLORS, CSS, FONT_SERIF, GAME_HEIGHT, GAME_WIDTH } from '../ui/theme';
 import { HAS_MOUSE } from '../ui/viewport';
@@ -31,8 +32,8 @@ export class PauseScene extends Phaser.Scene {
     const extra = (testMode ? L.step + 24 : 0) + L.step;
     const top = GAME_HEIGHT / 2 - extra / 2;
     this.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, L.panel, L.panel + extra, COLORS.ink, 0.97)
-      .setStrokeStyle(2, COLORS.copper, 0.8);
+      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, L.panel, L.panel + extra, COLORS.ink, 0.97);
+    addFrame(this, (GAME_WIDTH - L.panel) / 2, (GAME_HEIGHT - L.panel - extra) / 2, L.panel, L.panel + extra);
     this.add
       .text(GAME_WIDTH / 2, top + L.titleY, 'Pause', { fontFamily: FONT_SERIF, fontSize: `${L.titleSize}px`, color: CSS.copper })
       .setOrigin(0.5);

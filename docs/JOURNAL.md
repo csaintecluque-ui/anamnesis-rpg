@@ -15,7 +15,7 @@
 - La fin (chapitre 9) **construite, en ligne** (2026-11-07) ; la vague 3 de l'étude est finie, sauf C (Higgsfield).
 - **La musique, en ligne (2026-11-08)** : 36 morceaux Higgsfield (854,64 crédits, solde 2 145,36), chef d'orchestre,
   réglage « Musique », notes courtes, cache à la première écoute (`gdd/son.md`). Page d'écoute : mode test, titre.
-- À essayer sur PC : `docs/a-essayer.md` (dont la fin, sans rien dévoiler, et la musique).
+- À essayer sur PC : `docs/a-essayer.md` (la fin, la musique, et le « game feel » de la branche `claude/game-feel`, **pas encore en ligne**).
 
 ## Prochaine étape
 

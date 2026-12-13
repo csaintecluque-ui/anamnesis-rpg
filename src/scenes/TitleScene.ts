@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { addDivider, addFrame } from '../ui/frame';
 import { onKeys } from '../ui/keys';
 import { getSettings, saveSettings } from '../settings';
 import { openListeningPanel } from '../ui/listeningPanel';
@@ -29,6 +30,7 @@ export class TitleScene extends Phaser.Scene {
       this.add.rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, COLORS.ink, 0.5).setOrigin(0, 0);
     }
 
+    addFrame(this, 14, 14, GAME_WIDTH - 28, GAME_HEIGHT - 28, { corner: 34 });
     this.add
       .text(cx, 190, 'ANAMNESIS', {
         fontFamily: FONT_SERIF,
@@ -38,7 +40,7 @@ export class TitleScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
-    this.add.rectangle(cx, 260, 220, 1, 0xc9804f);
+    addDivider(this, cx, 260, 260);
 
     const entries: MenuEntry[] = [
       {

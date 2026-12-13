@@ -231,3 +231,25 @@ ne disait rien, traverser Gardebois prenait 8 s.
   quête finie avant ce compte (ancienne sauvegarde) en montre une, sans nom.
 - Un test vérifie que chaque façon de finir ces quêtes pose le repère d'une de leurs fins, et que chaque fin a la
   sienne (`src/rules/fins.test.ts`).
+
+## Game feel (chantier du 2026-12-13, branche `claude/game-feel`)
+
+- **Ambiance des villes** (`src/data/ambiances.json`, `src/engine/ambiance.ts`, dessin dans `src/scenes/Ambiance.ts`) : des
+  particules légères dans les lieux **en plein air** seulement (un fond peint, jamais « souterrain » : un test le
+  vérifie). Canopéa : spores (elles brillent plus la nuit) ; Ironheart : suie, et braises aux Forges-Basses et aux
+  Manufactures ; Aetherhaven : nuées et rafales (cendres sous les nuages) ; Coralia : embruns ; Marche-Mère : sable ;
+  Khrysos : givre (en plus de la neige de la surface). Un motif = une ligne de JSON (texture dessinée par code, couleurs,
+  nombre vivant à l'écran, durée de vie, vitesses, échelle et opacité sur la vie, au-dessus ou sous le voile du moment).
+  Les particules naissent dans le monde autour de la vue : on passe à côté en marchant. Densité réglée sur le zoom
+  (jamais plus de 3 fois le compte écrit), moitié sur écran tactile.
+- **Combat** (`src/engine/feedback.ts`, `CombatScene`) : le chiffre flottant des dégâts et des soins existait déjà. S'y
+  ajoutent : un éclair blanc de 70 ms sur le combattant touché, puis la teinte du statut laissé (brûlure, saignement,
+  ralenti, étourdi, désarmé) ou le vert d'un soin (220 ms), un recul de 2 à 8 px selon la part de PV perdue, et une
+  micro-secousse d'écran (moins d'un centième de l'écran, 0,2 s au plus) sur un critique, un coup qui achève ou un
+  coup qui prend 40 % des PV. Le chiffre d'un critique est plus gros et « pop ». Brûlure et saignement au début du
+  tour : la teinte de l'effet.
+- **Cadres** (`src/ui/frame.ts`) : un trait de cuivre, un filet plus fin, quatre équerres et un losange de parchemin à
+  chaque angle ; sur le dialogue (dans le trait que le panneau avait déjà), la pause, le journal, les options et l'écran
+  titre (avec un séparateur à losange sous le titre). Palette du sceau ; le logo n'est pas touché.
+- **Option « Effets »** (options, `settings.effects`, activés par défaut) : coupe les particules (au prochain lieu) et
+  les secousses, éclairs et reculs du combat. Les nombres flottants restent.

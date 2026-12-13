@@ -400,6 +400,20 @@ En ligne le 2026-11-03 (tes textes du 3 novembre) :
 - [ ] **Canopéa sans Fers** : le chef de caravane parle de la Grande Nacelle, gratuite.
 - Remarques :
 
+## Le « game feel » (branche `claude/game-feel`, 2026-12-13) — pas encore en ligne
+
+- [ ] **L'ambiance des villes** : des spores qui flottent à Canopéa (elles brillent davantage la nuit), de la suie et des
+      braises aux Forges-Basses, des nuées et des rafales à Aetherhaven (et des cendres sous les nuages), des embruns à
+      Coralia, des grains de sable à Marche-Mère, du givre à Khrysos. Rien dans les maisons ni sous terre.
+- [ ] **Le combat** : un éclair blanc quand un coup porte, puis la teinte du statut (orange brûlure, rouge saignement,
+      bleu ralenti, jaune étourdi, gris désarmé) ou le vert d'un soin ; un petit recul ; une micro-secousse sur un
+      critique, un coup qui achève ou un coup qui prend 40 % des PV ; le chiffre d'un critique plus gros.
+- [ ] **Les cadres** : un trait de cuivre, un filet, des équerres et des losanges aux angles sur le dialogue, la pause, le
+      journal, les options et l'écran titre (un séparateur sous le titre).
+- [ ] **Options → Effets** : « Désactivés » coupe les particules et les secousses (au prochain lieu pour l'ambiance).
+- [ ] Les particules doivent rester **légères** : si elles gênent la lecture ou le jeu ralentit (PC ou téléphone), le dire.
+- Remarques :
+
 ## La fin (en ligne le 2026-11-07) — sans rien dévoiler
 
 - [ ] Après « Ce que la glace a pris », et une fois les sept caisses réglées : la lettre de Hesper. Va à Gardebois.

@@ -7,6 +7,7 @@ import { END, applyEffects, expireFlags, goesTo, nodeApartes, opensAtelier, open
 import { fontPx, textScale } from '../settings';
 import type { GameState } from '../state/gameState';
 import type { MapScene } from './MapScene';
+import { addFrame } from '../ui/frame';
 import { DIGIT_KEYS, onKeys } from '../ui/keys';
 import { COLORS, CSS, FONT_SERIF, GAME_HEIGHT, GAME_WIDTH } from '../ui/theme';
 import { HAS_MOUSE } from '../ui/viewport';
@@ -93,6 +94,8 @@ export class DialogueScene extends Phaser.Scene {
       .rectangle(0, this.panelTop, GAME_WIDTH, GAME_HEIGHT - this.panelTop, COLORS.ink, PANEL_ALPHA)
       .setOrigin(0, 0)
       .setStrokeStyle(2, COLORS.copper, 0.7);
+    // The copper frame of the panel (src/ui/frame.ts), inside the plain line the panel already has.
+    addFrame(this, 8, this.panelTop + 8, GAME_WIDTH - 16, GAME_HEIGHT - this.panelTop - 16, { gap: 5, corner: 20 });
     const npc = npcData.find((n) => n.id === this.dialogue.speaker);
     const portrait = `portrait-${this.dialogue.speaker}`;
     this.textLeft = MARGIN;

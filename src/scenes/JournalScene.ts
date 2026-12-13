@@ -15,6 +15,7 @@ import { heardRumeurs } from '../rules/veillees';
 import { fontPx } from '../settings';
 import type { GameState } from '../state/gameState';
 import { addTextButton } from '../ui/button';
+import { addFrame } from '../ui/frame';
 import { onKeys, withKeyHint } from '../ui/keys';
 import { COLORS, CSS, FONT_SERIF, GAME_HEIGHT, GAME_WIDTH } from '../ui/theme';
 import { HAS_MOUSE } from '../ui/viewport';
@@ -61,6 +62,7 @@ export class JournalScene extends Phaser.Scene {
     this.selected = 0;
     this.page = 0;
     this.add.rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, COLORS.ink, 1).setOrigin(0, 0).setInteractive();
+    addFrame(this, 4, 4, GAME_WIDTH - 8, GAME_HEIGHT - 8, { gap: 4, corner: 26 });
     this.add.text(GAME_WIDTH / 2, 48, 'Journal', { fontFamily: FONT_SERIF, fontSize: '36px', color: CSS.copper }).setOrigin(0.5);
     // The date of the canon's calendar (docs/gdd/temps.md): « Jour 3, au soir — le 3 du huitième mois de l'an 3000 ».
     const t = this.state.time;

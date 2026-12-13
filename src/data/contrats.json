@@ -8,7 +8,11 @@
       "col": 5,
       "row": 1,
       "nom": "le relais de Gardebois",
-      "demandeurs": ["Ilyane", "Un caravanier de la Compagnie", "Une famille du Marché"]
+      "demandeurs": [
+        "Ilyane",
+        "Un caravanier de la Compagnie",
+        "Une famille du Marché"
+      ]
     },
     {
       "id": "canopee",
@@ -17,7 +21,11 @@
       "col": 4,
       "row": 1,
       "nom": "le relais de Canopéa",
-      "demandeurs": ["Mirelle", "Un Nacellier", "Un collectionneur des Hautes Ramures"]
+      "demandeurs": [
+        "Mirelle",
+        "Un Nacellier",
+        "Un collectionneur des Hautes Ramures"
+      ]
     },
     {
       "id": "ironheart",
@@ -26,7 +34,11 @@
       "col": 2,
       "row": 1,
       "nom": "le mur de la Bielle",
-      "demandeurs": ["Dorna", "Un cheminot du triage", "Un employé des Archives"]
+      "demandeurs": [
+        "Dorna",
+        "Un cheminot du triage",
+        "Un employé des Archives"
+      ]
     },
     {
       "id": "sept-portes",
@@ -35,26 +47,146 @@
       "col": 6,
       "row": 1,
       "nom": "le relais de Sept-Portes",
-      "demandeurs": ["Hesper", "Un Chroniqueur", "Une voyageuse de Zephyria"]
+      "demandeurs": [
+        "Hesper",
+        "Un Chroniqueur",
+        "Une voyageuse de Zephyria"
+      ]
+    },
+    {
+      "id": "aetherhaven",
+      "ville": "aetherhaven",
+      "lieu": "aetherhaven-quai",
+      "col": 4,
+      "row": 7,
+      "nom": "le panneau du Quai",
+      "demandeurs": [
+        "Un voilier du Quai",
+        "Une marchande des Îles-Marchés",
+        "Un gardien du ciel"
+      ],
+      "sansVoie": true
+    },
+    {
+      "id": "coralia",
+      "ville": "coralia",
+      "lieu": "coralia-port",
+      "col": 9,
+      "row": 3,
+      "nom": "le panneau du Grand Port",
+      "demandeurs": [
+        "Un pilote du port",
+        "Une marchande des canaux",
+        "Un docker du Grand Port"
+      ],
+      "sansVoie": true
+    },
+    {
+      "id": "marche-mere",
+      "ville": "marche-mere",
+      "lieu": "marche-camp",
+      "col": 1,
+      "row": 10,
+      "nom": "le poteau du Camp",
+      "demandeurs": [
+        "Un convoyeur du Camp",
+        "Une marchande du Camp",
+        "Un guide des sables"
+      ],
+      "sansVoie": true
+    },
+    {
+      "id": "khrysos",
+      "ville": "khrysos",
+      "lieu": "khrysos-portes",
+      "col": 4,
+      "row": 11,
+      "nom": "le panneau des Portes de Glace",
+      "demandeurs": [
+        "Un gardien des Portes",
+        "Un tailleur de cristal",
+        "Une famille des Portes"
+      ],
+      "sansVoie": true
     }
   ],
   "objets": [
-    { "id": "lanterne-chef-gare", "un": "une lanterne de chef de gare", "genre": "f" },
-    { "id": "plaque-emaillee", "un": "une plaque émaillée, au nom d’une gare", "genre": "f" },
-    { "id": "registre-quai", "un": "un registre de quai", "genre": "m" }
+    {
+      "id": "lanterne-chef-gare",
+      "un": "une lanterne de chef de gare",
+      "genre": "f"
+    },
+    {
+      "id": "plaque-emaillee",
+      "un": "une plaque émaillée, au nom d’une gare",
+      "genre": "f"
+    },
+    {
+      "id": "registre-quai",
+      "un": "un registre de quai",
+      "genre": "m"
+    }
   ],
   "chasses": {
     "1": [
-      { "ennemis": ["loup-rouille", "loup-rouille"], "titre": "Les Loups de Rouille", "phrase": "Des Loups de Rouille ont fait leur tanière", "fin": "Chasse-les." },
-      { "ennemis": ["guepe-rouille", "guepe-rouille", "guepe-rouille"], "titre": "Le nid de Guêpes-Rouille", "phrase": "Des Guêpes-Rouille ont bâti leur nid", "fin": "Chasse-les." }
+      {
+        "ennemis": [
+          "loup-rouille",
+          "loup-rouille"
+        ],
+        "titre": "Les Loups de Rouille",
+        "phrase": "Des Loups de Rouille ont fait leur tanière",
+        "fin": "Chasse-les."
+      },
+      {
+        "ennemis": [
+          "guepe-rouille",
+          "guepe-rouille",
+          "guepe-rouille"
+        ],
+        "titre": "Le nid de Guêpes-Rouille",
+        "phrase": "Des Guêpes-Rouille ont bâti leur nid",
+        "fin": "Chasse-les."
+      }
     ],
     "2": [
-      { "ennemis": ["gecko-soudeur", "gecko-soudeur"], "titre": "Les Geckos-Soudeurs", "phrase": "Deux Geckos-Soudeurs crachent des étincelles", "fin": "Chasse-les." },
-      { "ennemis": ["griffe-sylve"], "titre": "La Griffe-Sylve", "phrase": "Une Griffe-Sylve guette dans le noir", "fin": "Chasse-la." }
+      {
+        "ennemis": [
+          "gecko-soudeur",
+          "gecko-soudeur"
+        ],
+        "titre": "Les Geckos-Soudeurs",
+        "phrase": "Deux Geckos-Soudeurs crachent des étincelles",
+        "fin": "Chasse-les."
+      },
+      {
+        "ennemis": [
+          "griffe-sylve"
+        ],
+        "titre": "La Griffe-Sylve",
+        "phrase": "Une Griffe-Sylve guette dans le noir",
+        "fin": "Chasse-la."
+      }
     ],
     "3": [
-      { "ennemis": ["pilleur-cendres", "arbaletrier-cendres"], "titre": "Les pilleurs des Marches", "phrase": "Des pilleurs des Marches des Cendres fouillent", "fin": "Chasse-les." },
-      { "ennemis": ["echo-furieux", "echo-furieux"], "titre": "Les Échos furieux", "phrase": "Des Échos furieux hurlent", "fin": "Fais-les taire." }
+      {
+        "ennemis": [
+          "pilleur-cendres",
+          "arbaletrier-cendres"
+        ],
+        "titre": "Les pilleurs des Marches",
+        "phrase": "Des pilleurs des Marches des Cendres fouillent",
+        "fin": "Chasse-les."
+      },
+      {
+        "ennemis": [
+          "echo-furieux",
+          "echo-furieux"
+        ],
+        "titre": "Les Échos furieux",
+        "phrase": "Des Échos furieux hurlent",
+        "fin": "Fais-les taire."
+      }
     ]
   }
 }

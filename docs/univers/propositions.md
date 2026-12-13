@@ -40,3 +40,16 @@ dans le jeu depuis la mise en ligne du chantier 4.
 ## Rejeté
 
 Les propositions de la session 1 (Aubelac, le Phare des Échos, Ysolde, Corvin, Aldric, les Oublieux, les attributs Résonance et Grâce) sont **rejetées**. Elles ont été inventées avant la lecture du canon et faisaient doublon : « Résonance » est déjà un terme canon (Cristaux de Résonance, Résonance Fatale) ; « Corvin » rappelle trop le savant Corvan ; « Aldric » rappelle trop Aldara.
+
+## Chantier 2, fin de jeu (2026-12-13) : à valider
+
+Noms et phrases inventés pour remplir le vide mécanique des chapitres 5 à 8 (`docs/gdd/vide-mecanique-5-8.md`). Ils
+s'appuient sur ce qui existe déjà (l'aile de Mante « dont les voiliers d'Aetherhaven font des lames », la Veuve Grêle, les
+Abyssaux de Coralia, les éclats d'un cristal forcé trop souvent). Dans le jeu sur la branche `claude/chantier-2-fin-de-jeu`.
+
+| Élément | Proposition | Ancrage | Statut |
+|---|---|---|---|
+| Dague d'abysse, Lame de mante, Lame de givre, Maillet de cristal, Arc de Zephyria, Arbalète de la Veuve | six armes de fin de jeu, avec leur phrase de fiche | aile de Mante (items.json), Veuve Grêle, Abyssaux, éclats de cristal, Atelier Facettier (Khrysos) | à valider |
+| Croc d'Abyssal | matière tirée des Abyssaux | Abyssal (bestiaire de Coralia) | à valider |
+| Les panneaux des Gardiens dans les villes lointaines | « le panneau du Quai », « le panneau du Grand Port », « le poteau du Camp », « le panneau des Portes de Glace » : les Gardiens épinglent aussi leurs plis là | ordre de conteurs voyageurs (`factions.md`) | à valider |
+| Qui demande (leurs lignes) | un voilier du Quai, un docker du Grand Port, un guide des sables, un tailleur de cristal, etc. | figurants des villes | à valider |

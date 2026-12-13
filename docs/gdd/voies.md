@@ -62,6 +62,10 @@ caisse) sert enfin sous terre. Règles : `carriesLamp`, `lightTraps` dans `src/r
 
 Le compte des contrats remplis est gardé : il servira aux rangs des Gardiens (étape 7).
 
+**Les villes lointaines (2026-12-13, noms « à valider »)** : un tableau de plus à Aetherhaven (le panneau du Quai), Coralia (le
+panneau du Grand Port), Marche-Mère (le poteau du Camp) et Khrysos (le panneau des Portes de Glace). Sans voie endormie
+près d'elles, ils n'offrent que **le pli** (`sansVoie`), vers les autres tableaux des villes que le héros connaît.
+
 ## Outils de dev
 
 Onglet « Lieux » : descendre dans chaque voie, au niveau voulu ; révéler les trois voies sur la carte.

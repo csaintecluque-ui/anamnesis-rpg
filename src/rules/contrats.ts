@@ -24,6 +24,8 @@ export interface Tableau {
   nom: string;
   /** Who asks, in the contracts' texts. */
   demandeurs: string[];
+  /** No sleeping line near this town: its board offers letters only (a search and a hunt need a line to go down). */
+  sansVoie?: boolean;
 }
 
 interface Chasse {
@@ -103,7 +105,7 @@ export function offers(state: Pick<GameState, 'time' | 'flags' | 'quests' | 'con
     });
   }
 
-  const sites = knownSites(state);
+  const sites = board.sansVoie ? [] : knownSites(state);
   if (sites.length) {
     const site = pick(sites);
     const depth = 1 + Math.floor(rng() * VOIE_DEPTH);

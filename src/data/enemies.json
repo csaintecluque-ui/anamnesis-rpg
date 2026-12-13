@@ -537,6 +537,10 @@
     ],
     "butin": [
       {
+        "item": "arbalete-veuve",
+        "chance": 1
+      },
+      {
         "fers": [
           15,
           30
@@ -573,6 +577,10 @@
     "defeatText": "L’Abyssal tombe à genoux dans l’eau du bassin. — Elle nous aurait tout rendu. Tout.",
     "butin": [
       {
+        "item": "croc-abyssal",
+        "chance": 0.6
+      },
+      {
         "fers": [
           3,
           10
@@ -607,6 +615,10 @@
     },
     "defeatText": "Le pilleur roule au pied de la dune. — On nous avait payés pour attendre. Pas pour ça.",
     "butin": [
+      {
+        "item": "eclats-cristal",
+        "chance": 0.35
+      },
       {
         "fers": [
           6,

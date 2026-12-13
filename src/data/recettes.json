@@ -196,5 +196,97 @@
       "min": 1
     },
     "texte": "Trois bandages, cautérisés à la glande de Gecko-Soudeur : 8 PV chacun."
+  },
+  {
+    "id": "lame-mante",
+    "atelier": "forge",
+    "produit": {
+      "item": "lame-mante"
+    },
+    "ingredients": [
+      {
+        "item": "epee-trempee",
+        "count": 1
+      },
+      {
+        "item": "aile-mante",
+        "count": 2
+      }
+    ],
+    "fers": 45,
+    "competence": {
+      "skill": "crafting",
+      "min": 4
+    },
+    "texte": "1d10 +5 au lieu de 1d10 +3."
+  },
+  {
+    "id": "dague-abysse",
+    "atelier": "forge",
+    "produit": {
+      "item": "dague-abysse"
+    },
+    "ingredients": [
+      {
+        "item": "dague-dentelee",
+        "count": 1
+      },
+      {
+        "item": "croc-abyssal",
+        "count": 3
+      }
+    ],
+    "fers": 35,
+    "competence": {
+      "skill": "crafting",
+      "min": 4
+    },
+    "texte": "1d8 +2 au lieu de 1d6, toujours 2 PA le coup."
+  },
+  {
+    "id": "maillet-cristal",
+    "atelier": "forge",
+    "produit": {
+      "item": "maillet-cristal"
+    },
+    "ingredients": [
+      {
+        "item": "marteau-forge",
+        "count": 1
+      },
+      {
+        "item": "eclats-cristal",
+        "count": 4
+      }
+    ],
+    "fers": 60,
+    "competence": {
+      "skill": "crafting",
+      "min": 4
+    },
+    "texte": "1d12 +5 au lieu de 1d10 +4. La taille du cristal."
+  },
+  {
+    "id": "arc-zephyr",
+    "atelier": "forge",
+    "produit": {
+      "item": "arc-zephyr"
+    },
+    "ingredients": [
+      {
+        "item": "arc",
+        "count": 1
+      },
+      {
+        "item": "aile-mante",
+        "count": 2
+      }
+    ],
+    "fers": 40,
+    "competence": {
+      "skill": "crafting",
+      "min": 4
+    },
+    "texte": "1d10 +3, portée 7, au lieu de 1d8 +1, portée 6."
   }
 ]

@@ -400,7 +400,7 @@ En ligne le 2026-11-03 (tes textes du 3 novembre) :
 - [ ] **Canopéa sans Fers** : le chef de caravane parle de la Grande Nacelle, gratuite.
 - Remarques :
 
-## Le « game feel » (branche `claude/game-feel`, 2026-12-13) — pas encore en ligne
+## Le « game feel » (en ligne le 2026-12-13)
 
 - [ ] **L'ambiance des villes** : des spores qui flottent à Canopéa (elles brillent davantage la nuit), de la suie et des
       braises aux Forges-Basses, des nuées et des rafales à Aetherhaven (et des cendres sous les nuages), des embruns à
@@ -412,6 +412,19 @@ En ligne le 2026-11-03 (tes textes du 3 novembre) :
       journal, les options et l'écran titre (un séparateur sous le titre).
 - [ ] **Options → Effets** : « Désactivés » coupe les particules et les secousses (au prochain lieu pour l'ambiance).
 - [ ] Les particules doivent rester **légères** : si elles gênent la lecture ou le jeu ralentit (PC ou téléphone), le dire.
+- Remarques :
+
+## La fin de jeu : armes, forge, tableaux (branche `claude/chantier-2-fin-de-jeu`, 2026-12-13) — pas encore en ligne
+
+- [ ] **Les matières** : une aile de Mante (les mantes de la voie), un croc d'Abyssal (la grotte de Coralia), des éclats de
+      cristal (les pilleurs du désert) : les ramasser sur les bêtes.
+- [ ] **La forge de Ragna** (Ironheart) : quatre recettes de plus (Lame de mante, Dague d'abysse, Maillet de cristal, Arc de
+      Zephyria). Sans Artisanat 4, Ragna le fait pour le double des Fers.
+- [ ] **Le butin de la Veuve Grêle** (raid du quai, Aetherhaven) : l'Arbalète de la Veuve, une seule fois.
+- [ ] **Khrysos** : la Lame de givre chez Brodd Facettier (260 Fers).
+- [ ] **Les quatre tableaux** : Aetherhaven (près de l'arrivée du quai), Coralia (près de l'entrée du port), Marche-Mère (au camp),
+      Khrysos (aux Portes de Glace) : un pli à porter vers une autre ville connue.
+- [ ] **L'équilibre** : le Maillet de cristal (le plus fort) rend-il les combats de fin trop faciles ? La Dague d'abysse (2 PA) ?
 - Remarques :
 
 ## La fin (en ligne le 2026-11-07) — sans rien dévoiler

@@ -98,5 +98,81 @@
     },
     "munition": "carreaux",
     "bonus": 2
+  },
+  {
+    "id": "dague-abysse",
+    "name": "Dague d’abysse",
+    "skill": "melee",
+    "attribute": "body",
+    "range": 1,
+    "damage": {
+      "count": 1,
+      "sides": 8
+    },
+    "apCost": 2,
+    "aimExtra": 0,
+    "bonus": 2
+  },
+  {
+    "id": "lame-mante",
+    "name": "Lame de mante",
+    "skill": "melee",
+    "attribute": "body",
+    "range": 1,
+    "damage": {
+      "count": 1,
+      "sides": 10
+    },
+    "bonus": 5
+  },
+  {
+    "id": "lame-givre",
+    "name": "Lame de givre",
+    "skill": "melee",
+    "attribute": "body",
+    "range": 1,
+    "damage": {
+      "count": 1,
+      "sides": 12
+    },
+    "bonus": 4
+  },
+  {
+    "id": "maillet-cristal",
+    "name": "Maillet de cristal",
+    "skill": "melee",
+    "attribute": "body",
+    "range": 1,
+    "damage": {
+      "count": 1,
+      "sides": 12
+    },
+    "bonus": 5
+  },
+  {
+    "id": "arc-zephyr",
+    "name": "Arc de Zephyria",
+    "skill": "ranged",
+    "attribute": "agility",
+    "range": 7,
+    "damage": {
+      "count": 1,
+      "sides": 10
+    },
+    "munition": "fleches",
+    "bonus": 3
+  },
+  {
+    "id": "arbalete-veuve",
+    "name": "Arbalète de la Veuve",
+    "skill": "ranged",
+    "attribute": "agility",
+    "range": 6,
+    "damage": {
+      "count": 1,
+      "sides": 12
+    },
+    "munition": "carreaux",
+    "bonus": 3
   }
 ]

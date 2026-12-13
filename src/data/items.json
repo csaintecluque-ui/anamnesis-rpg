@@ -639,5 +639,61 @@
     "armorBonus": 2,
     "usage": "À la surface de Glacialis, le froid ne te prend plus de PV tant que tu le portes.",
     "lore": "On ne compte pas ce qu’on laisse : on compte ce qu’on ramène."
+  },
+  {
+    "id": "croc-abyssal",
+    "name": "Croc d’Abyssal",
+    "description": "Un croc long comme un doigt, arraché à un Abyssal. Il garde l’eau du bassin au fond de ses fissures.",
+    "weightKg": 0.2,
+    "price": 14,
+    "categorie": "matieres"
+  },
+  {
+    "id": "dague-abysse",
+    "name": "Dague d’abysse",
+    "description": "La dague dentelée de Ragna, regarnie de crocs d’Abyssal : le fil boit la lumière. Elle reste vive : deux Points d’Action le coup.",
+    "weightKg": 1,
+    "price": 110,
+    "slot": "main"
+  },
+  {
+    "id": "lame-mante",
+    "name": "Lame de mante",
+    "description": "Une épée trempée dont le fil a été remplacé par deux ailes de Mante, fines et dures, comme celles que les voiliers d’Aetherhaven emploient pour couper la toile.",
+    "weightKg": 2.5,
+    "price": 160,
+    "slot": "main"
+  },
+  {
+    "id": "lame-givre",
+    "name": "Lame de givre",
+    "description": "Une lame longue taillée à l’Atelier Facettier, d’un acier si froid qu’il fait fumer l’air chaud de la main qui la tient.",
+    "weightKg": 3.5,
+    "price": 260,
+    "slot": "main"
+  },
+  {
+    "id": "maillet-cristal",
+    "name": "Maillet de cristal",
+    "description": "Le marteau de forge, la tête coulée avec des éclats de cristal forcé. Chaque coup rend un petit son clair, comme un verre qui se souvient.",
+    "weightKg": 6,
+    "price": 190,
+    "slot": "main"
+  },
+  {
+    "id": "arc-zephyr",
+    "name": "Arc de Zephyria",
+    "description": "Un arc d’Aetherhaven, la ligne renforcée d’ailes de Mante. Il porte plus loin que l’arc de Ferros.",
+    "weightKg": 1.2,
+    "price": 150,
+    "slot": "main"
+  },
+  {
+    "id": "arbalete-veuve",
+    "name": "Arbalète de la Veuve",
+    "description": "Une arbalète lourde, à crosse de cuir de pirate, tombée du flanc de la Veuve Grêle quand elle a quitté le quai. Le ressort mord comme un orage.",
+    "weightKg": 4.5,
+    "price": 220,
+    "slot": "main"
   }
 ]

@@ -9,6 +9,8 @@ export interface Settings {
   testMode: boolean;
   /** The place's small map in the corner (étude du 2026-11-03, A7): M, or the options. */
   miniMap: boolean;
+  /** The ambient particles of the places and the screen shake of a heavy blow (chantier « game feel », 2026-12-13). */
+  effects: boolean;
 }
 
 export type TextSize = 'normale' | 'grande';
@@ -18,7 +20,7 @@ export const TEXT_SIZES: { id: TextSize; label: string; scale: number }[] = [
   { id: 'grande', label: 'Grande', scale: 1.15 },
 ];
 
-export const DEFAULT_SETTINGS: Settings = { volume: 80, music: 70, textSize: 'normale', testMode: false, miniMap: true };
+export const DEFAULT_SETTINGS: Settings = { volume: 80, music: 70, textSize: 'normale', testMode: false, miniMap: true, effects: true };
 const KEY = 'anamnesis.settings';
 
 export function parseSettings(raw: string | null): Settings {
@@ -29,7 +31,7 @@ export function parseSettings(raw: string | null): Settings {
     const volume = percent(value.volume, DEFAULT_SETTINGS.volume);
     const music = percent(value.music, DEFAULT_SETTINGS.music);
     const textSize = TEXT_SIZES.some((t) => t.id === value.textSize) ? (value.textSize as TextSize) : DEFAULT_SETTINGS.textSize;
-    return { volume, music, textSize, testMode: value.testMode === true, miniMap: value.miniMap !== false };
+    return { volume, music, textSize, testMode: value.testMode === true, miniMap: value.miniMap !== false, effects: value.effects !== false };
   } catch {
     return { ...DEFAULT_SETTINGS };
   }

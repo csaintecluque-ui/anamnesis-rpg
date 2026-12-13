@@ -25,6 +25,8 @@ import { findLocation, type GameState } from '../state/gameState';
 import { onKeys } from '../ui/keys';
 import { COLORS, CSS, FONT_SERIF, GAME_HEIGHT, GAME_WIDTH } from '../ui/theme';
 import { HAS_MOUSE, MAP_ZOOM, RENDER_SCALE } from '../ui/viewport';
+import { AmbianceLayer } from './Ambiance';
+import { getSettings } from '../settings';
 import { mapObjectHint } from '../rules/hints';
 import { recitsToForget } from '../rules/oubli';
 import { findCompanion } from '../rules/companions';
@@ -109,6 +111,8 @@ export class MapScene extends Phaser.Scene {
   private sandFlow: Phaser.GameObjects.TileSprite | null = null;
   /** The snow that falls over the surface of Glacialis (src/rules/glace.ts). */
   private snowFall: Phaser.GameObjects.TileSprite | null = null;
+  /** The ambient particles of an open-air place (src/data/ambiances.json), unless the player turned the effects off. */
+  private ambiance: AmbianceLayer | null = null;
   /** The painted background under the map (src/engine/fonds.ts), once loaded. */
   private backdrop: Phaser.GameObjects.Image | null = null;
   private backdropToken = 0;
@@ -303,6 +307,8 @@ export class MapScene extends Phaser.Scene {
     this.showMoment();
     this.snowFall = location.neige ? this.makeSnowFall() : null;
     this.cameras.main.centerOn(start.x, start.y);
+    this.ambiance = getSettings().effects ? new AmbianceLayer(this, location.id, MOMENT_VEIL_DEPTH, momentOf(state.time), !HAS_MOUSE) : null;
+    if (this.ambiance && !this.ambiance.empty) this.ambiance.warmUp(this.cameras.main);
 
     // A press then a release is a click; a press that moves drags the view (the free camera, étude A1).
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.startDrag(pointer));
@@ -476,6 +482,7 @@ export class MapScene extends Phaser.Scene {
       this.snowFall.tilePositionX += delta * 0.02;
       this.snowFall.tilePositionY -= delta * 0.06;
     }
+    this.ambiance?.follow(this.cameras.main);
     if (this.state && this.time.now >= this.nextBarkAt) this.speakUp();
     if (this.autoTalkAt !== null && !this.moving && this.time.now >= this.autoTalkAt) {
       this.autoTalkAt = null;

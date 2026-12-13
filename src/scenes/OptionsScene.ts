@@ -18,11 +18,11 @@ export class OptionsScene extends Phaser.Scene {
 
   create(): void {
     this.add.rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, COLORS.ink, 1).setOrigin(0, 0).setInteractive();
-    this.add.text(GAME_WIDTH / 2, 90, 'Options', { fontFamily: FONT_SERIF, fontSize: '40px', color: CSS.copper }).setOrigin(0.5);
+    this.add.text(GAME_WIDTH / 2, 54, 'Options', { fontFamily: FONT_SERIF, fontSize: '40px', color: CSS.copper }).setOrigin(0.5);
     this.layer = this.add.container(0, 0);
-    addTextButton(this, GAME_WIDTH / 2, GAME_HEIGHT - 56, withKeyHint('Retour', 'Échap'), () => this.scene.stop(), {
+    addTextButton(this, GAME_WIDTH / 2, GAME_HEIGHT - 40, withKeyHint('Retour', 'Échap'), () => this.scene.stop(), {
       width: 260,
-      height: 76,
+      height: 64,
     });
     onKeys(this, ['ESC'], () => this.scene.stop());
     this.redraw();
@@ -56,15 +56,15 @@ export class OptionsScene extends Phaser.Scene {
         addTextButton(this, 840, y, '+', () => this.applyChange(change(Math.min(100, value + VOLUME_STEP))), { ...SMALL, enabled: value < 100 }).container,
       );
     };
-    percentRow(150, 'Volume', settings.volume, (volume) => ({ volume }));
-    percentRow(218, 'Musique', settings.music, (music) => ({ music }));
-    label(260, 260, 'Le volume règle tout ; la musique se règle à part, sous lui (0 % : sans musique).', CSS.muted).setFontSize(18);
+    percentRow(112, 'Volume', settings.volume, (volume) => ({ volume }));
+    percentRow(176, 'Musique', settings.music, (music) => ({ music }));
+    label(260, 214, 'Le volume règle tout ; la musique se règle à part, sous lui (0 % : sans musique).', CSS.muted).setFontSize(18);
 
     // Text size
-    label(260, 318, 'Taille du texte');
+    label(260, 262, 'Taille du texte');
     TEXT_SIZES.forEach((size, i) => {
       this.layer.add(
-        addTextButton(this, 690 + i * 200, 318, size.label, () => this.applyChange({ textSize: size.id }), {
+        addTextButton(this, 690 + i * 200, 262, size.label, () => this.applyChange({ textSize: size.id }), {
           width: 180,
           height: 64,
           fontSize: 24,
@@ -74,7 +74,7 @@ export class OptionsScene extends Phaser.Scene {
     });
     this.layer.add(
       this.add
-        .text(GAME_WIDTH / 2, 384, 'Aperçu : « Te voilà. Les Gardiens de Mémoire m’ont annoncé ta venue. »', {
+        .text(GAME_WIDTH / 2, 322, 'Aperçu : « Te voilà. Les Gardiens de Mémoire m’ont annoncé ta venue. »', {
           fontFamily: FONT_SERIF,
           fontSize: fontPx(26),
           color: CSS.parchment,
@@ -83,16 +83,16 @@ export class OptionsScene extends Phaser.Scene {
         })
         .setOrigin(0.5),
     );
-    label(260, 424, 'S’applique aux dialogues et aux messages du jeu.', CSS.muted).setFontSize(18);
+    label(260, 358, 'S’applique aux dialogues et aux messages du jeu.', CSS.muted).setFontSize(18);
 
     // The place's small map (étude A7).
-    label(260, 480, 'Mini-carte');
+    label(260, 410, 'Mini-carte');
     [
       { label: 'Affichée', on: true },
       { label: 'Masquée', on: false },
     ].forEach((choice, i) => {
       this.layer.add(
-        addTextButton(this, 690 + i * 200, 480, choice.label, () => this.applyChange({ miniMap: choice.on }), {
+        addTextButton(this, 690 + i * 200, 410, choice.label, () => this.applyChange({ miniMap: choice.on }), {
           width: 180,
           height: 64,
           fontSize: 24,
@@ -100,20 +100,37 @@ export class OptionsScene extends Phaser.Scene {
         }).container,
       );
     });
-    if (SHOW_KEY_HINTS) label(260, 516, 'La touche M l’affiche ou la masque sur la carte.', CSS.muted).setFontSize(18);
+    if (SHOW_KEY_HINTS) label(260, 444, 'La touche M l’affiche ou la masque sur la carte.', CSS.muted).setFontSize(18);
+
+    // The ambient particles of the places and the shake of a heavy blow (chantier « game feel »).
+    label(260, 492, 'Effets');
+    [
+      { label: 'Activés', on: true },
+      { label: 'Désactivés', on: false },
+    ].forEach((choice, i) => {
+      this.layer.add(
+        addTextButton(this, 690 + i * 200, 492, choice.label, () => this.applyChange({ effects: choice.on }), {
+          width: 180,
+          height: 64,
+          fontSize: 24,
+          selected: settings.effects === choice.on,
+        }).container,
+      );
+    });
+    label(260, 526, 'Particules d’ambiance des villes et secousses des coups lourds ; au prochain lieu.', CSS.muted).setFontSize(18);
 
     // Full screen (PC, Android). Safari on iPhone has no full-screen API: the installed app already fills the screen.
     if (this.scale.fullscreen.available) {
-      label(260, 568, 'Plein écran');
+      label(260, 574, 'Plein écran');
       const on = this.scale.isFullscreen;
       this.layer.add(
-        addTextButton(this, 790, 568, on ? 'Quitter le plein écran' : 'Passer en plein écran', () => this.toggleFullscreen(), {
+        addTextButton(this, 790, 574, on ? 'Quitter le plein écran' : 'Passer en plein écran', () => this.toggleFullscreen(), {
           width: 380,
           height: 64,
           fontSize: 24,
         }).container,
       );
-      if (SHOW_KEY_HINTS) label(260, 604, 'La touche F11 du navigateur fonctionne aussi.', CSS.muted).setFontSize(18);
+      if (SHOW_KEY_HINTS) label(260, 612, 'La touche F11 du navigateur fonctionne aussi.', CSS.muted).setFontSize(18);
     }
   }
 

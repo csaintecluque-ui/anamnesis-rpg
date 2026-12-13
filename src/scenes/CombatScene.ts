@@ -37,6 +37,7 @@ import {
   endTurn,
   startTurn,
   type AttackProfile,
+  type AttackResult,
   type Combatant,
   type Zone,
   MOVE_AP_COST_PER_TILE,
@@ -46,6 +47,8 @@ import { wearEquipment } from '../rules/usure';
 import { DEFAULT_AVATAR } from '../rules/character';
 import { canCast, combatPower, healAmount, payCast, powerAttack, resonanceMax, type PowerDef } from '../rules/magic';
 import { playSfx } from '../audio/sfx';
+import { FLASH_COLOR_MS, FLASH_WHITE_MS, HEAL_FLASH, HIT_FLASH, STATUS_COLORS, lingeringColor, recoilOf, shakeOf, statusesOf } from '../engine/feedback';
+import { getSettings } from '../settings';
 import { companionsAfterFight, findCompanion, makeCompanionCombatant } from '../rules/companions';
 import { recordDefeated, recordMet } from '../rules/bestiary';
 import { findLocation, type GameState } from '../state/gameState';
@@ -502,14 +505,56 @@ export class CombatScene extends Phaser.Scene {
     });
   }
 
-  /** A short line rising above a fighter: damage, a miss, an effect. */
-  private float(c: Combatant, text: string, color: string): void {
+  /** A short line rising above a fighter: damage, a miss, an effect. A big one (a critical hit) pops in larger. */
+  private float(c: Combatant, text: string, color: string, big = false): void {
     const f = this.feet(c.tile);
     const label = this.add
-      .text(f.x, f.y - 70 * LAYOUT.arenaScale, text, { fontFamily: FONT_SERIF, fontSize: fs(24), color, stroke: CSS.ink, strokeThickness: 4 })
+      .text(f.x, f.y - 70 * LAYOUT.arenaScale, text, { fontFamily: FONT_SERIF, fontSize: fs(big ? 34 : 24), color, stroke: CSS.ink, strokeThickness: big ? 5 : 4 })
       .setOrigin(0.5, 1)
       .setDepth(8000);
-    this.tweens.add({ targets: label, y: label.y - 30, alpha: 0, delay: 500, duration: 700, onComplete: () => label.destroy() });
+    if (big && getSettings().effects) this.tweens.add({ targets: label, scale: { from: 1.7, to: 1 }, duration: 220, ease: 'Back.easeOut' });
+    this.tweens.add({ targets: label, y: label.y - 30, alpha: 0, delay: big ? 650 : 500, duration: 700, onComplete: () => label.destroy() });
+  }
+
+  /**
+   * A fighter takes a colour for a moment (chantier « game feel », 2026-12-13): white at the instant of a blow, then
+   * each colour in turn (the status it left, the green of a heal), then its own again. Off with the « Effets » option.
+   */
+  private flash(c: Combatant, white: boolean, colors: number[] = []): void {
+    if (!getSettings().effects) return;
+    const image = this.tokens.get(c.id)?.image;
+    if (!image || !image.scene) return;
+    const steps: { color: number; fill: boolean; ms: number }[] = [
+      ...(white ? [{ color: HIT_FLASH, fill: true, ms: FLASH_WHITE_MS }] : []),
+      ...colors.map((color) => ({ color, fill: false, ms: FLASH_COLOR_MS })),
+    ];
+    const play = (i: number): void => {
+      if (!image.scene) return;
+      if (i >= steps.length) {
+        image.clearTint();
+        return;
+      }
+      const step = steps[i];
+      if (step.fill) image.setTintFill(step.color);
+      else image.setTint(step.color);
+      this.time.delayedCall(step.ms, () => play(i + 1));
+    };
+    play(0);
+  }
+
+  /** What a blow that lands does to the picture: the flash, the recoil of the one struck and, for a heavy one, a shake. */
+  private impact(attacker: Combatant, target: Combatant, result: AttackResult): void {
+    if (!getSettings().effects || !result.hit) return;
+    const shake = shakeOf(result, target.maxHp);
+    if (shake) this.cameras.main.shake(shake.duration, shake.intensity);
+    this.flash(target, true, statusesOf(result).map((status) => STATUS_COLORS[status]));
+    const struck = this.tokens.get(target.id)?.image;
+    const striker = this.tokens.get(attacker.id)?.image;
+    const push = recoilOf(result.damage, target.maxHp);
+    if (struck && striker && push > 0 && struck !== striker) {
+      const start = struck.x;
+      this.tweens.add({ targets: struck, x: start + (struck.x >= striker.x ? push : -push), duration: 60, yoyo: true, ease: 'Quad.easeOut' });
+    }
   }
 
   private addToken(c: Combatant): void {
@@ -656,6 +701,8 @@ export class CombatScene extends Phaser.Scene {
     const taken = lingeringDamage(c);
     if (taken.brulure + taken.saignement > 0) {
       this.float(c, `−${taken.brulure + taken.saignement}`, CSS.copper);
+      const tick = lingeringColor(taken);
+      if (tick !== null) this.flash(c, false, [tick]);
       const what = [taken.brulure ? `brûle (${taken.brulure})` : '', taken.saignement ? `saigne (${taken.saignement})` : ''].filter(Boolean).join(' et ');
       this.appendLog(`${c.name} ${what}.${c.defeated ? ` ${c.defeatText}` : ''}`);
       this.refreshToken(c);
@@ -723,6 +770,7 @@ export class CombatScene extends Phaser.Scene {
         const healed = resolveHeal(enemy, action.target);
         playSfx(this, 'soin');
         this.float(action.target, `+${healed}`, '#9fe0a0');
+        this.flash(action.target, false, [HEAL_FLASH]);
         this.appendLog(`${enemy.name} soigne ${action.target.name} : +${healed} PV.`);
         this.refreshToken(action.target);
         await this.wait(AI_ACTION_MS);
@@ -810,6 +858,7 @@ export class CombatScene extends Phaser.Scene {
     if (!canHeal(healer, ally)) return this.appendLog(healer.actionPoints < 3 ? 'Pas assez de PA.' : 'Hors de portée.');
     const healed = resolveHeal(healer, ally);
     this.float(ally, `+${healed}`, '#9fe0a0');
+    this.flash(ally, false, [HEAL_FLASH]);
     this.appendLog(`${healer.name} soigne ${ally.name === healer.name ? 'ses propres plaies' : ally.name} : +${healed} PV.`);
     this.refreshToken(ally);
     this.refreshToken(healer);
@@ -867,7 +916,8 @@ export class CombatScene extends Phaser.Scene {
     const zoneLabel = zone === 'corps' ? '' : ` [${findZone(zone).label}]`;
     const coverLabel = cover > 0 ? ` (à couvert, +${cover} en Défense)` : '';
     if (!result.hit) this.float(target, 'Raté', CSS.muted);
-    else this.float(target, `−${result.damage}${result.critical ? ' !' : ''}`, result.critical ? CSS.copper : CSS.parchment);
+    else this.float(target, `−${result.damage}${result.critical ? ' !' : ''}`, result.critical ? CSS.copper : CSS.parchment, result.critical);
+    this.impact(attacker, target, result);
     // The crystal's fire has its own words (docs/gdd/magie.md).
     const spell = attack.weaponId === this.power?.id ? attack.label : null;
     if (result.fumble) this.appendLog(spell ? `Les ${spell} s’éteignent avant de partir (échec critique).` : `${attacker.name} rate son attaque (échec critique).`);
@@ -878,6 +928,7 @@ export class CombatScene extends Phaser.Scene {
       if (result.thorns > 0) {
         this.log.setText(`${this.log.text} Toucher ${target.name} coûte ${result.thorns} PV.`);
         this.float(attacker, `−${result.thorns}`, CSS.muted);
+        this.flash(attacker, true);
         this.refreshToken(attacker);
       }
       if (result.defeated) this.appendLog(target.defeatText);
@@ -916,6 +967,7 @@ export class CombatScene extends Phaser.Scene {
     hero.hp += healed;
     playSfx(this, 'soin');
     this.float(hero, `+${healed}`, '#9fe0a0');
+    this.flash(hero, false, [HEAL_FLASH]);
     this.appendLog(`Le cristal de Vie verdit : +${healed} PV.${bled > 0 ? ` Ton nez saigne (−${bled} PV).` : ''}${prixLine(prix)}`);
     this.refreshToken(hero);
     this.updateActionBar();
